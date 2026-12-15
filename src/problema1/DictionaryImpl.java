@@ -8,10 +8,18 @@ public class DictionaryImpl implements Dictionary {
 
     @Override
     public void defineWord(String word, String definition) {
+        if (word == null || word.isBlank()){
+            throw new InvalidWordsException("la palabra no puede ser null ni estar vacio");
+        }
+        if (definition == null || definition.isBlank()){
+            throw new InvalidWordsException("la definición no puede ser null ni estar vacio");
+        }
         if (!words.containsKey(word)) {
             words.put(word, new ArrayList<>());
         }
-        words.get(word).add(definition);
+        if (!words.get(word).contains(definition)) {
+            words.get(word).add(definition);
+        }
     }
 
     @Override
