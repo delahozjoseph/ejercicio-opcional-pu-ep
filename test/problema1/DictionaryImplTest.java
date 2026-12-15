@@ -14,7 +14,7 @@ class DictionaryImplTest {
     }
 
     @Test
-    void emptyDictionary() throws  NotDefinedException {
+    void emptyDictionary()  {
         assertThrows(NotDefinedException.class, () -> dictionary.getDefinitions("gato"));
     }
 
@@ -32,7 +32,7 @@ class DictionaryImplTest {
     }
 
     @Test
-    void unknownWord() throws NotDefinedException {
+    void unknownWord() {
         dictionary.defineWord("gato", "animal doméstico");
         assertThrows(NotDefinedException.class, () -> dictionary.getDefinitions("perro"));
 
@@ -54,27 +54,53 @@ class DictionaryImplTest {
     }
 
     @Test
-    void emptyWords() throws  InvalidWordsException {
+    void emptyWords()  {
 
         assertThrows(InvalidWordsException.class, () -> dictionary.defineWord("", "animal domestico"));
     }
 
     @Test
-    void nullWods() throws  InvalidWordsException {
+    void nullWods() {
 
         assertThrows(InvalidWordsException.class, () -> dictionary.defineWord(null, "animal domestico"));
     }
 
     @Test
-    void emptyDefinitions() throws  InvalidWordsException {
+    void emptyDefinitions() {
 
         assertThrows(InvalidWordsException.class, () -> dictionary.defineWord("gato", ""));
     }
 
     @Test
-    void nullDefinitions() throws  InvalidWordsException {
+    void nullDefinitions() {
 
         assertThrows(InvalidWordsException.class, () -> dictionary.defineWord("gato",  null));
+    }
+
+    @Test
+    void blankWord() {
+
+        assertThrows(InvalidWordsException.class, () -> dictionary.defineWord(" ", "animal domestico"));
+
+    }
+
+    @Test
+    void multipleBlanksWord() {
+
+        assertThrows(InvalidWordsException.class, () -> dictionary.defineWord("  ", "animal domestico"));
+    }
+
+
+
+    @Test
+    void blankDefinition() {
+        assertThrows(InvalidWordsException.class, () -> dictionary.defineWord("gato", " "));
+
+    }
+
+    @Test
+    void multipleBlanksDefinition() {
+        assertThrows(InvalidWordsException.class, () -> dictionary.defineWord("perro", "   "));
     }
 
 }
