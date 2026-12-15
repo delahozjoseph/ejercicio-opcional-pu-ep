@@ -109,5 +109,21 @@ class MergerTest {
         assertEquals(Collections.emptyList(), merge.mergeSorted(Collections.emptyList(), Collections.emptyList()));
     }
 
+    @Test
+    void firstListDuplicatedNumbers() {
+        List<Integer> list1= Arrays.asList(1,3,3);
+        List<Integer> list2= Arrays.asList(2,4,6);
+
+        assertThrows(IllegalArgumentException.class , () -> merge.mergeSorted(list1,list2));
+    }
+
+    @Test
+    void secondListDuplicatedNumbers() {
+        List<Integer> list1= Arrays.asList(1,3,5);
+        List<Integer> list2= Arrays.asList(2,4,4);
+
+        assertThrows(IllegalArgumentException.class , () -> merge.mergeSorted(list1,list2));
+    }
+
 
 }
